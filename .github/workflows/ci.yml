@@ -1,0 +1,90 @@
+name: Kodryva CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check playground/curriculum.js
+          node --check playground/stage-lessons.js
+          node --check playground/stage-challenges.js
+          node --check playground/app.js
+          node --check playground/account.js
+          node --check playground/supabase-config.js
+          node --check tests/browser-smoke.mjs
+
+      - name: Run lesson smoke tests
+        run: python -m unittest discover -s tests -v
+
+  browser-smoke:
+    name: Playwright browser smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start local web server
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 > /tmp/academy-http.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail http://127.0.0.1:4173/playground/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/academy-http.log
+          exit 1
+
+      - name: Test all stages in a real browser
+        run: node tests/browser-smoke.mjs
+
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kodryva-browser-screenshots
+          path: artifacts/
+          if-no-files-found: warn

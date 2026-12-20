@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice Python object-oriented programming in an interactive browser playground.">
+  <meta name="theme-color" content="#101522">
+  <title>Kodryva</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/kodryva-logo.png" type="image/png">
+  <script defer src="curriculum.js"></script>
+  <script defer src="stage-lessons.js"></script>
+  <script defer src="stage-challenges.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="account.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Kodryva home"><span class="kodryva-logo" aria-hidden="true"></span><span>Kod<b>ryva</b></span></a>
+    <nav><a href="../README.md">Learning path</a><a href="../exercises/README.md">Exercises</a><a href="https://github.com/cavusogluercument/kodryva">GitHub ↗</a></nav>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">PYTHON · OBJECT-ORIENTED PROGRAMMING</div>
+      <h1>Learn by <span>building.</span></h1>
+      <p>Complete coding missions, earn XP and build real understanding — one concept at a time.</p>
+      <div class="notice"><span aria-hidden="true">ⓘ</span> Python runs locally in your browser using Pyodide. An internet connection is needed to load the runtime. Do not enter secrets or sensitive data; long-running code may make this tab unresponsive.</div>
+    </section>
+
+    <section class="academy-bar" aria-label="Learning progress">
+      <div class="level-block"><div class="level-icon">01</div><div><span class="section-label">YOUR LEVEL</span><strong id="level-name">OOP Novice</strong><small id="level-xp">0 / 100 XP to next level</small></div></div>
+      <div class="progress-block"><div class="progress-meta"><span id="xp-total">0 XP earned</span><span id="mission-total">0 / 5 missions</span></div><div class="progress-track"><div id="xp-progress" class="progress-fill"></div></div></div>
+      <div class="streak-block"><span aria-hidden="true">✦</span><div><strong id="completion-rate">0%</strong><small>completed</small></div></div>
+    </section>
+
+    <section class="student-dashboard" id="student-dashboard" aria-labelledby="dashboard-title">
+      <span class="section-label">LEARNING ANALYTICS</span><h2 id="dashboard-title">Your learning dashboard</h2>
+      <p id="dashboard-summary" role="status"></p><div id="dashboard-worlds"></div>
+      <p id="dashboard-badges"></p><p id="dashboard-next"></p>
+      <button type="button" id="dashboard-resume" class="quiet-button">Resume learning</button>
+      <button type="button" id="dashboard-certificate" class="quiet-button" disabled>Download completion certificate</button>
+      <p class="section-label">Certificate is a self-issued learning record, not an accredited qualification.</p>
+    </section>
+
+    <section class="account-panel" aria-labelledby="account-title">
+      <div class="account-copy">
+        <span class="section-label">YOUR LEARNING, EVERYWHERE</span>
+        <h2 id="account-title">Save your progress in the cloud</h2>
+        <p id="account-status" role="status">Set up the optional cloud account to sync your missions and completed stages between devices.</p>
+      </div>
+      <form id="account-form" class="account-form">
+        <label for="account-email">Email address</label>
+        <input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="account-password">Password</label>
+        <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <div class="account-actions">
+          <button id="account-signin" type="submit">Sign in</button>
+          <button id="account-signup" type="button" class="quiet-button">Create account</button>
+          <button id="account-signout" type="button" class="quiet-button" hidden>Sign out</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="workspace" aria-label="Python coding academy">
+      <aside class="sidebar">
+        <div class="section-label">YOUR MISSIONS</div>
+        <label for="lesson-select">Choose a mission</label>
+        <select id="lesson-select">
+          <option value="classes">01 · Classes & instances</option>
+          <option value="inheritance">02 · Inheritance</option>
+          <option value="composition">03 · Composition</option>
+          <option value="polymorphism">04 · Polymorphism</option>
+          <option value="encapsulation">05 · Encapsulation</option>
+        </select>
+        <div class="mission-state"><span id="mission-status-dot" class="mission-dot"></span><span id="mission-status">Mission in progress</span><span id="mission-xp">+20 XP</span></div>
+        <div class="lesson-card">
+          <div class="section-label">MISSION BRIEF</div>
+          <h2 id="challenge-title">Create your first class</h2>
+          <p id="challenge-text">Create a Book class with a title. Make an instance and print its title.</p>
+          <div class="hint"><b>HINT</b><p id="challenge-hint">Use class, __init__ and self.</p></div>
+        </div>
+        <div class="tip"><b>How to complete a mission</b><ol><li>Study the task.</li><li>Edit the starter code.</li><li>Run your solution.</li><li>Pass the automatic checks.</li></ol></div>
+      </aside>
+
+      <section class="editor-panel">
+        <div class="panel-heading"><div><span class="live-dot"></span><b>main.py</b><span class="muted"> · Python editor</span></div><button id="reset-button" class="quiet-button" type="button">↺ Reset code</button></div>
+        <label class="sr-only" for="code-editor">Python code editor</label>
+        <textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-help"></textarea>
+        <div class="editor-footer"><span id="editor-help">Tip: Ctrl + Enter to run</span><span id="char-count">0 characters</span></div>
+        <div class="run-row"><span id="runtime-status" role="status">Python runtime is not loaded</span><button id="run-button" type="button" disabled><span>▶</span> Run & check</button></div>
+      </section>
+
+      <section class="debugger-panel" aria-label="Python visual debugger">
+<div class="debugger-heading"><div><span class="section-label">VISUAL DEBUGGER</span><h3>Step through Python execution</h3></div><button id="debug-start" class="quiz-submit" type="button">▶ Start debugging</button></div>
+<p class="debugger-intro">Trace the current editor code line by line and inspect local variables.</p>
+<div class="debugger-controls"><button id="debug-prev" class="quiet-button" type="button" disabled>← Previous</button><span id="debug-counter">No trace yet</span><button id="debug-next" class="quiz-submit" type="button" disabled>Next →</button></div>
+<div class="debugger-grid"><div><span class="section-label">CURRENT LINE</span><pre id="debug-current-line">Start a debugging session.</pre></div><div><span class="section-label">LOCAL VARIABLES</span><div id="debug-variables"><p class="debug-empty">Variable values appear here.</p></div></div></div><p id="debug-status" role="status" class="debug-status"></p></section>
+<section class="output-panel">
+        <div class="panel-heading"><div><b>CONSOLE</b><span class="muted"> · Output</span></div><button id="clear-button" class="quiet-button" type="button">Clear</button></div>
+        <pre id="output" aria-live="polite">Your output will appear here…</pre>
+        <div id="feedback" class="feedback" role="status">Complete the coding task, then pass the concept check to earn XP.</div>
+        <section id="quiz-panel" class="quiz-panel" hidden aria-labelledby="quiz-title">
+          <div class="section-label">KNOWLEDGE CHECK</div>
+          <h2 id="quiz-title">Explain the concept</h2>
+          <p id="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <button id="quiz-submit" class="quiz-submit" type="button">Check answer</button>
+          <p id="quiz-feedback" class="quiz-feedback" role="status"></p>
+        </section>
+        <div class="output-note">Your code and progress stay in this browser. Progress uses local browser storage.</div>
+      </section>
+    </section>
+    <section class="curriculum-section" aria-labelledby="curriculum-title">
+      <div class="curriculum-heading">
+        <div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2 id="curriculum-title">50-stage curriculum</h2><p>Five worlds, from Python foundations to a complete software capstone.</p></div>
+        <div class="curriculum-count"><strong>50</strong><span>STAGES</span></div>
+      </div>
+      <div class="curriculum-layout">
+        <aside class="world-list" id="world-list" aria-label="Curriculum worlds"></aside>
+        <div class="stage-browser">
+          <div class="stage-browser-head"><div><span class="section-label">SELECTED WORLD</span><h3 id="world-title">Python Foundations</h3><p id="world-description"></p></div><span id="world-stage-count" class="world-count">10 stages</span></div>
+          <div id="stage-list" class="stage-list"></div>
+        </div>
+        <article class="stage-detail" aria-live="polite">
+          <span class="section-label">STAGE OVERVIEW</span>
+          <span id="stage-number" class="stage-number">01</span>
+          <h3 id="stage-title">Python object model</h3>
+          <p id="stage-objective"></p>
+          <div class="stage-practice"><b>TRY THIS</b><p id="stage-practice-text"></p></div>
+          <button id="open-related-lab" class="quiz-submit" type="button">Open related coding lab ↗</button>
+          <div id="stage-lesson-content" class="stage-lesson-content" hidden>
+            <div class="lesson-content-block"><span class="section-label">LEARN</span><p id="lesson-explanation"></p></div>
+            <div class="lesson-content-block"><span class="section-label">CODE EXAMPLE</span><pre id="lesson-example"></pre></div>
+            <section class="code-walkthrough" aria-label="Step-by-step code walkthrough">
+              <div class="walkthrough-heading"><div><span class="section-label">CODE WALKTHROUGH</span><strong id="walkthrough-progress">Line 1 of 1</strong></div><span class="walkthrough-caption">Explore the example one line at a time.</span></div>
+              <pre id="walkthrough-code" aria-live="polite"></pre>
+              <div class="walkthrough-controls">
+                <button id="walkthrough-prev" class="quiet-button" type="button" disabled>← Previous</button>
+                <button id="walkthrough-next" class="quiz-submit" type="button">Next line →</button>
+              </div>
+            </section>
+            <section class="memory-lab" aria-label="Python object lifecycle visualizer">
+              <div class="uml-heading"><div><span class="section-label">MEMORY LAB</span><h4>Follow an object's lifecycle</h4></div><span class="uml-caption">Step through class creation, instantiation and method calls.</span></div>
+              <div class="memory-stage" id="memory-stage" aria-live="polite">
+                <div class="memory-step-label" id="memory-step-label">Step 1 · Define a class</div>
+                <p id="memory-step-description">A class statement creates a class object that can be used as a blueprint.</p>
+                <div class="memory-diagram">
+                  <div class="memory-zone"><span>PROGRAM</span><div id="memory-code" class="memory-code">class Dog:\n    def __init__(self, name):\n        self.name = name</div></div>
+                  <div class="memory-arrow" aria-hidden="true">→</div>
+                  <div class="memory-zone"><span>OBJECT MEMORY</span><div id="memory-objects" class="memory-objects"><div class="memory-object">Dog<br/><small>class object</small></div></div></div>
+                </div>
+              </div>
+              <div class="memory-controls"><button id="memory-prev" class="quiet-button" type="button" disabled>← Previous</button><span id="memory-progress">1 / 4</span><button id="memory-next" class="quiz-submit" type="button">Next step →</button></div>
+            </section>
+            <section class="uml-explorer" aria-label="Interactive UML relationship explorer">
+              <div class="uml-heading"><div><span class="section-label">VISUAL MODEL</span><h4>Explore OOP relationships</h4></div><span class="uml-caption">Select a concept to inspect its class diagram.</span></div>
+              <div id="uml-tabs" class="uml-tabs" role="group" aria-label="UML concepts">
+                <button type="button" class="uml-tab active" data-diagram="class" aria-pressed="true">Class & object</button>
+                <button type="button" class="uml-tab" data-diagram="inheritance" aria-pressed="false">Inheritance</button>
+                <button type="button" class="uml-tab" data-diagram="composition" aria-pressed="false">Composition</button>
+                <button type="button" class="uml-tab" data-diagram="polymorphism" aria-pressed="false">Polymorphism</button>
+                <button type="button" class="uml-tab" data-diagram="encapsulation" aria-pressed="false">Encapsulation</button>
+              </div>
+              <div class="uml-canvas"><svg id="uml-svg" viewBox="0 0 640 270" role="img" aria-label="Class and object relationship diagram"></svg></div>
+              <p id="uml-explanation" class="uml-explanation" aria-live="polite"></p>
+            </section>
+            <div class="lesson-content-block"><span class="section-label">YOUR TASK</span><p id="lesson-task"></p><p id="lesson-hint" class="lesson-hint"></p><div class="challenge-actions"><button id="load-stage-challenge" class="quiz-submit" type="button">Load starter code ↗</button><button id="run-stage-challenge" class="quiz-submit" type="button" disabled>Run coding challenge</button></div><p id="challenge-result" role="status" class="quiz-feedback"></p></div>
+            <div class="lesson-content-block"><span class="section-label">QUICK CHECK</span><p id="lesson-question"></p><div id="lesson-options" class="lesson-options"></div><button id="lesson-check" class="quiz-submit" type="button">Check understanding</button><p id="lesson-result" role="status" class="quiz-feedback"></p></div>
+            <button id="mark-stage-complete" class="quiz-submit" type="button" disabled>Complete stage</button>
+          </div>
+          <p id="roadmap-note" class="roadmap-note">This stage is on the roadmap. Its interactive lesson is being prepared.</p>
+        </article>
+      </div>
+    </section>
+    <footer>Kodryva <span>·</span> Code. Learn. Evolve.</footer>
+  </main>
+</body>
+</html>
