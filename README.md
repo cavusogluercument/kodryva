@@ -80,7 +80,7 @@ The browser Academy now includes five interactive worlds and 50 guided stages, e
 
 ## Browser screenshots
 
-Screenshots in this repository were captured from the running browser before the Kodryva rebrand; they retain the previous visual identity until a new capture is available. New CI screenshots are available as workflow artifacts; CI no longer commits them automatically.
+All 59 screenshots were verified against the Kodryva Chromium CI capture. The desktop and mobile overview images show the current brand; unchanged stage and module crops retain their original file hashes. New CI screenshots are available as workflow artifacts; CI no longer commits them automatically.
 
 | Academy home | 50-stage curriculum (desktop) | 50-stage curriculum (mobile) |
 |---|---|---|
